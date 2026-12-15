@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok TTS</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>TikTok TTS</h1>
+      <span id="status-badge" class="badge badge-checking">Verificando...</span>
+    </header>
+
+    <!-- Aviso quando não está logado -->
+    <section id="auth-warning" class="card warning-card" hidden>
+      <h2>Você não está logado no TikTok</h2>
+      <p>
+        Para gerar vozes, é necessário estar logado na sua conta do TikTok neste navegador.
+        O <code>sessionid</code> será capturado automaticamente após o login.
+      </p>
+      <div class="actions">
+        <button id="open-tiktok-btn" class="btn btn-primary" type="button">Abrir TikTok</button>
+        <button id="recheck-btn" class="btn btn-secondary" type="button">Verificar novamente</button>
+      </div>
+    </section>
+
+    <!-- UI principal liberada apenas quando logado -->
+    <main id="tts-app" hidden>
+      <div class="field">
+        <label for="language-select">Idioma</label>
+        <select id="language-select">
+          <option value="" selected>🌐 Selecione um idioma...</option>
+          <option value="pt_br">🇧🇷 Português (Brasil)</option>
+          <option value="en_us">🇺🇸 English (US)</option>
+          <option value="en_uk">🇬🇧 English (UK)</option>
+          <option value="en_au">🇦🇺 English (AU)</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="es_mx">🇲🇽 Español (MX)</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="de">🇩🇪 Deutsch</option>
+          <option value="it">🇮🇹 Italiano</option>
+          <option value="ja">🇯🇵 日本語 (Japonês)</option>
+          <option value="ko">🇰🇷 한국어 (Coreano)</option>
+          <option value="id">🇮🇩 Bahasa Indonesia</option>
+          <option value="characters">🎭 Personagens / Especiais</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="voice-select">Voz</label>
+        <select id="voice-select" disabled>
+          <option value="">Selecione um idioma primeiro...</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="tts-text">Texto</label>
+          <span id="char-count" class="char-count">0 / 300</span>
+        </div>
+        <textarea
+          id="tts-text"
+          rows="4"
+          maxlength="300"
+          disabled
+          placeholder="Selecione um idioma para digitar o texto..."
+        ></textarea>
+      </div>
+
+      <button id="generate-btn" class="btn btn-primary full-width" type="button" disabled>
+        Gerar Áudio
+      </button>
+
+      <p id="feedback-msg" class="feedback" hidden></p>
+
+      <section id="audio-result" class="card audio-card" hidden>
+        <audio id="audio-player" controls></audio>
+        <button id="download-btn" class="btn btn-secondary full-width" type="button">
+          Baixar MP3
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
