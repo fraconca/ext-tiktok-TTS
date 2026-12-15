@@ -179,7 +179,37 @@ async function handleGenerate() {
   }
 }
 
-function handleLanguageChange() {
+async function saveState() {
+  await chrome.storage.local.set({
+    savedLanguage: languageSelect.value,
+    savedVoice: voiceSelect.value,
+    savedText: ttsText.value
+  });
+}
+
+async function restoreState() {
+  const { savedLanguage = '', savedVoice = '', savedText = '' } = await chrome.storage.local.get([
+    'savedLanguage',
+    'savedVoice',
+    'savedText'
+  ]);
+
+  if (savedLanguage && VOICES_BY_LANGUAGE[savedLanguage]) {
+    languageSelect.value = savedLanguage;
+    handleLanguageChange(false);
+
+    if (savedVoice && VOICES_BY_LANGUAGE[savedLanguage].some((v) => v.id === savedVoice)) {
+      voiceSelect.value = savedVoice;
+    }
+  }
+
+  if (savedText) {
+    ttsText.value = savedText;
+    updateCharCount();
+  }
+}
+
+function handleLanguageChange(shouldSave = true) {
   const lang = languageSelect.value;
   voiceSelect.innerHTML = '';
 
@@ -193,6 +223,7 @@ function handleLanguageChange() {
     ttsText.disabled = true;
     ttsText.placeholder = 'Selecione um idioma para digitar o texto...';
     generateBtn.disabled = true;
+    if (shouldSave) saveState();
     return;
   }
 
@@ -207,6 +238,7 @@ function handleLanguageChange() {
   ttsText.disabled = false;
   ttsText.placeholder = 'Digite o texto para converter em fala...';
   generateBtn.disabled = false;
+  if (shouldSave) saveState();
 }
 
 openTiktokBtn.addEventListener('click', () => {
@@ -214,8 +246,12 @@ openTiktokBtn.addEventListener('click', () => {
 });
 
 recheckBtn.addEventListener('click', checkSession);
-languageSelect.addEventListener('change', handleLanguageChange);
-ttsText.addEventListener('input', updateCharCount);
+languageSelect.addEventListener('change', () => handleLanguageChange(true));
+voiceSelect.addEventListener('change', saveState);
+ttsText.addEventListener('input', () => {
+  updateCharCount();
+  saveState();
+});
 generateBtn.addEventListener('click', handleGenerate);
 
 downloadBtn.addEventListener('click', () => {
@@ -226,7 +262,8 @@ downloadBtn.addEventListener('click', () => {
   a.click();
 });
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   updateCharCount();
-  checkSession();
+  await restoreState();
+  await checkSession();
 });

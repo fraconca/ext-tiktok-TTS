@@ -18,10 +18,7 @@ Extensão para Google Chrome (Manifest V3) que converte texto em fala (*Text-to-
 ## 🚀 Como instalar (Passo a Passo)
 
 1. **Baixe o projeto:**
-   - Clique em **Code → Download ZIP** (e extraia a pasta) ou clone o repositório:
-     ```bash
-     git clone <URL_DO_REPOSITORIO>
-     ```
+   - Clique no botão verde **Code → Download ZIP** aqui no GitHub e extraia a pasta no seu computador.
 2. **Abra as extensões do Chrome:**
    - Na barra de endereços, acesse `chrome://extensions/`.
 3. **Ative o Modo do desenvolvedor:**

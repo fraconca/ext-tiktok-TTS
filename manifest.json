@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "description": "Converter texto em fala (Text to Speech) usando as vozes do TikTok.",
   "permissions": [
-    "cookies"
+    "cookies",
+    "storage"
   ],
   "host_permissions": [
     "https://*.tiktok.com/*",
